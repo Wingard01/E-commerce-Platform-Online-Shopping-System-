@@ -19,7 +19,7 @@ if (!isset(Yii::$app->view->params['categories'])) {
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title><?= Html::encode($this->title) ?> - Service Cops</title>
+    <title><?= Html::encode($this->title) ?> - SNIC PA</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <?= Html::csrfMetaTags() ?>
     <?php $this->head(); ?>

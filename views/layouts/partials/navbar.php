@@ -31,7 +31,7 @@ use yii\helpers\Html;
         <div class="col-12 col-lg-9">
             <nav class="navbar navbar-expand-lg navbar-light bg-primary">
                 <a href="<?= Url::to(['site/index']) ?>" class="navbar-brand d-block d-lg-none">
-                    <h1 class="display-5 text-secondary m-0"><i class="fas fa-shopping-bag text-white me-2"></i>Service Cops</h1>
+                    <h1 class="display-5 text-secondary m-0"><i class="fas fa-shopping-bag text-white me-2"></i>SINC PA</h1>
                 </a>
                 <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                     <span class="fa fa-bars fa-1x"></span>
