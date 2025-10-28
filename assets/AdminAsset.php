@@ -11,7 +11,8 @@ class AdminAsset extends AssetBundle
     
     public $css = [
         'https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css',
-        'admini/css/styles.css', // Make sure folder exists in web/admin/css
+        'admini/css/styles.css', 
+        
     ];
     
     public $js = [

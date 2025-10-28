@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <a href="<?= Url::to(['cart/add', 'id' => $model->id]) ?>" class="btn btn-primary rounded-pill py-2 px-4">
                         <i class="fas fa-shopping-cart me-2"></i> Add To Cart
                     </a>
-                    <a href="<?= Url::to(['wishlist/add', 'id' => $model->id]) ?>" class="btn btn-outline-primary rounded-pill py-2 px-4">
+                    <a href="<?= Url::to(['wishlist-add', 'id' => $model->id]) ?>" class="btn btn-outline-primary rounded-pill py-2 px-4">
                         <i class="fas fa-heart me-2"></i> Add To Wishlist
                     </a>
                 </div>
