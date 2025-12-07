@@ -33,21 +33,23 @@ use yii\helpers\Url;
                     </nav>
                 </div>
 
-                <!-- Orders -->
-                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseOrders" aria-expanded="false" aria-controls="collapseOrders">
-                    <div class="sb-nav-link-icon"><i class="mdi mdi-cart-outline"></i></div>
-                    Orders
-                    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                </a>
-                <div class="collapse" id="collapseOrders" data-bs-parent="#sidenavAccordion">
-                    <nav class="sb-sidenav-menu-nested nav">
-                        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-clipboard-list-outline"></i></div>All Orders', Url::to(['order/index']), ['class'=>'nav-link']) ?>
-                        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-timer-sand"></i></div>Pending Orders', Url::to(['order/pending']), ['class'=>'nav-link']) ?>
-                        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-truck-delivery-outline"></i></div>Shipped Orders', Url::to(['order/shipped']), ['class'=>'nav-link']) ?>
-                        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-check-circle-outline"></i></div>Completed Orders', Url::to(['order/completed']), ['class'=>'nav-link']) ?>
-                        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-cancel"></i></div>Cancelled Orders', Url::to(['order/cancelled']), ['class'=>'nav-link']) ?>
-                    </nav>
-                </div>
+               <!-- Orders -->
+<a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseOrders" aria-expanded="false" aria-controls="collapseOrders">
+    <div class="sb-nav-link-icon"><i class="mdi mdi-cart-outline"></i></div>
+    Orders
+    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+</a>
+<div class="collapse" id="collapseOrders" data-bs-parent="#sidenavAccordion">
+    <nav class="sb-sidenav-menu-nested nav">
+        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-clipboard-list-outline"></i></div>All Orders', Url::to(['/administrator/order/index']), ['class'=>'nav-link']) ?>
+        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-timer-sand"></i></div>Pending Orders', Url::to(['/administrator/order/pending']), ['class'=>'nav-link']) ?>
+        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-cog"></i></div>Processing Orders', Url::to(['/administrator/order/processing']), ['class'=>'nav-link']) ?>
+        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-truck-delivery-outline"></i></div>Shipped Orders', Url::to(['/administrator/order/shipped']), ['class'=>'nav-link']) ?>
+        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-package-variant"></i></div>Delivered Orders', Url::to(['/administrator/order/delivered']), ['class'=>'nav-link']) ?>
+        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-check-circle-outline"></i></div>Completed Orders', Url::to(['/administrator/order/completed']), ['class'=>'nav-link']) ?>
+        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-cancel"></i></div>Cancelled Orders', Url::to(['/administrator/order/cancelled']), ['class'=>'nav-link']) ?>
+    </nav>
+</div>
 
                 <!-- Customers -->
                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseCustomers" aria-expanded="false" aria-controls="collapseCustomers">
@@ -57,8 +59,8 @@ use yii\helpers\Url;
                 </a>
                 <div class="collapse" id="collapseCustomers" data-bs-parent="#sidenavAccordion">
                     <nav class="sb-sidenav-menu-nested nav">
-                        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-account-multiple-outline"></i></div>All Customers', Url::to(['customer/index']), ['class'=>'nav-link']) ?>
-                        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-account-plus-outline"></i></div>Add Customer', Url::to(['customer/create']), ['class'=>'nav-link']) ?>
+                        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-account-multiple-outline"></i></div>All Customers', Url::to(['/administrator/customer/index']), ['class'=>'nav-link']) ?>
+                        <?= Html::a('<div class="sb-nav-link-icon"><i class="mdi mdi-account-plus-outline"></i></div>Add Customer', Url::to(['/administrator/customer/create']), ['class'=>'nav-link']) ?>
                     </nav>
                 </div>
 

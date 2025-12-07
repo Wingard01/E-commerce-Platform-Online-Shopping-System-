@@ -1,3 +1,6 @@
+   <?php
+   use yii\helpers\Html;
+   ?>
    <!-- Single Page Header start -->
     <div class="container-fluid page-header py-5">
         <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">Cheackout Page</h1>
@@ -301,9 +304,8 @@
                             </div>
                         </div>
                         <div class="row g-4 text-center align-items-center justify-content-center pt-4">
-                            <button type="button"
-                                class="btn btn-primary border-secondary py-3 px-4 text-uppercase w-100 text-primary">Place
-                                Order</button>
+                            <?= Html::submitButton('Place Order', [ 'class' => 'btn btn-primary border-secondary py-3 px-4 text-uppercase w-100 text-primary']) ?>
+
                         </div>
                     </div>
                 </div>

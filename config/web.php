@@ -47,6 +47,18 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                 'administrator/orders' => 'admin/order/index',
+        'administrator/orders/<action>' => 'admin/order/<action>',
+        'administrator/products' => 'admin/product/index',
+        'administrator/products/<action>' => 'admin/product/<action>',
+        
+        'administrator/customers' => 'administrator/customer/index',
+        'administrator/customer/<id:\d+>' => 'administrator/customer/view',
+        'administrator/customer/create' => 'administrator/customer/create',
+        'administrator/customer/update/<id:\d+>' => 'administrator/customer/update',
+        'administrator/customer/delete/<id:\d+>' => 'administrator/customer/delete',
+        'administrator/customer/toggle-status/<id:\d+>' => 'administrator/customer/toggle-status',
+        
             ],
         ],
         

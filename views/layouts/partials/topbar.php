@@ -74,10 +74,15 @@ if (!Yii::$app->user->isGuest) {
             <a href="<?= Url::to(['site/dashboard']) ?>" class="dropdown-item">Dashboard</a>
             <a href="<?= Url::to(['site/wishlist']) ?>" class="dropdown-item">Wishlist</a>
             <a href="<?= Url::to(['customer/cart']) ?>" class="dropdown-item">My Cart</a>
+             <a href="<?= Url::to(['cart/my-orders']) ?>" class="dropdown-item">My Orders</a>
             <a href="<?= Url::to(['customer/notifications']) ?>" class="dropdown-item">Notifications</a>
             <a href="<?= Url::to(['customer/settings']) ?>" class="dropdown-item">Account Settings</a>
             <a href="<?= Url::to(['customer/account']) ?>" class="dropdown-item">My Account</a>
             <a href="<?= Url::to(['site/logout']) ?>" class="dropdown-item" data-method="post">Log Out</a>
+            <?= Html::a('<i class="fas fa-search-location"></i> Track Order', 
+    ['/track-order/index'], 
+    ['class' => 'nav-link']
+) ?>
         <?php endif; ?>
         </div>
 </div>

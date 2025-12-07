@@ -2,25 +2,13 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\bootstrap5\ActiveForm;
-use app\models\OrderForm;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\OrderForm */
 /* @var $cartItems app\models\Cart[] */
-
-$subtotal = 0;
-foreach ($cartItems as $item) {
-    $subtotal += $item->quantity * $item->product->price;
-}
-
-$shippingOptions = [
-    'free' => ['name' => 'Free Shipping', 'cost' => 0.00],
-    'flat' => ['name' => 'Flat Rate', 'cost' => 15.00],
-    'pickup' => ['name' => 'Local Pickup', 'cost' => 8.00],
-];
-
-$selectedShipping = Yii::$app->request->post('OrderForm')['shipping'] ?? 'free';
-$total = $subtotal + $shippingOptions[$selectedShipping]['cost'];
+/* @var $subtotal float */
+/* @var $shipping float */
+/* @var $total float */
 ?>
 
 <div class="container-fluid page-header py-5">
@@ -40,67 +28,92 @@ $total = $subtotal + $shippingOptions[$selectedShipping]['cost'];
     <!-- Billing Details -->
     <div class="col-md-6">
         <h3>Billing Details</h3>
-        <?= $form->field($model, 'first_name')->textInput(['class' => 'form-control']) ?>
-        <?= $form->field($model, 'last_name')->textInput(['class' => 'form-control']) ?>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <?= $form->field($model, 'first_name')->textInput(['class' => 'form-control']) ?>
+            </div>
+            <div class="col-md-6">
+                <?= $form->field($model, 'last_name')->textInput(['class' => 'form-control']) ?>
+            </div>
+        </div>
+        
         <?= $form->field($model, 'company_name')->textInput(['class' => 'form-control']) ?>
         <?= $form->field($model, 'address')->textInput(['class' => 'form-control', 'placeholder' => 'House Number Street Name']) ?>
-        <?= $form->field($model, 'city')->textInput(['class' => 'form-control']) ?>
-        <?= $form->field($model, 'country')->textInput(['class' => 'form-control']) ?>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <?= $form->field($model, 'city')->textInput(['class' => 'form-control']) ?>
+            </div>
+            <div class="col-md-6">
+                <?= $form->field($model, 'country')->textInput(['class' => 'form-control']) ?>
+            </div>
+        </div>
+        
         <?= $form->field($model, 'postcode')->textInput(['class' => 'form-control']) ?>
         <?= $form->field($model, 'mobile')->textInput(['class' => 'form-control', 'type' => 'tel']) ?>
         <?= $form->field($model, 'email')->textInput(['class' => 'form-control', 'type' => 'email']) ?>
-        <?= $form->field($model, 'create_account')->checkbox(['value' => 1, 'uncheck' => null]) ?>
-        <?= $form->field($model, 'ship_different_address')->checkbox(['value' => 1, 'uncheck' => null]) ?>
-        <?= $form->field($model, 'notes')->textarea(['rows' => 5, 'placeholder' => 'Order Notes (Optional)']) ?>
+        
+        <div class="form-check">
+            <?= $form->field($model, 'create_account')->checkbox([
+                'class' => 'form-check-input',
+                'template' => "{input} {label}\n{error}"
+            ]) ?>
+        </div>
+        
+        <div class="form-check">
+            <?= $form->field($model, 'ship_different_address')->checkbox([
+                'class' => 'form-check-input',
+                'template' => "{input} {label}\n{error}"
+            ]) ?>
+        </div>
+        
+        <?= $form->field($model, 'notes')->textarea([
+            'rows' => 5, 
+            'placeholder' => 'Order Notes (Optional)', 
+            'class' => 'form-control'
+        ]) ?>
     </div>
 
     <!-- Order Summary -->
     <div class="col-md-6">
         <h3>Your Order</h3>
-        <table class="table table-bordered">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Model</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($cartItems as $item): ?>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
                     <tr>
-                        <td><?= Html::encode($item->product->name) ?></td>
-                        <td><?= Html::encode($item->product->model) ?></td>
-                        <td>$<?= number_format($item->product->price, 2) ?></td>
-                        <td><?= $item->quantity ?></td>
-                        <td>$<?= number_format($item->quantity * $item->product->price, 2) ?></td>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
                     </tr>
-                <?php endforeach; ?>
-                <tr>
-                    <td colspan="4" class="text-end">Subtotal</td>
-                    <td>$<?= number_format($subtotal, 2) ?></td>
-                </tr>
-                <tr>
-                    <td colspan="4" class="text-end">Shipping</td>
-                    <td>
-                        <?php foreach ($shippingOptions as $key => $option): ?>
-                            <div>
-                                <?= $form->field($model, 'shipping')->radio([
-                                    'value' => $key,
-                                    'id' => 'shipping-' . $key,
-                                    'uncheck' => null
-                                ])->label($option['name'] . ($option['cost'] > 0 ? ': $' . number_format($option['cost'], 2) : '')) ?>
-                            </div>
-                        <?php endforeach; ?>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="4" class="text-end"><strong>Total</strong></td>
-                    <td><strong>$<?= number_format($total, 2) ?></strong></td>
-                </tr>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    <?php foreach ($cartItems as $item): ?>
+                        <tr>
+                            <td><?= Html::encode($item->product->name) ?></td>
+                            <td>$<?= number_format($item->product->price, 2) ?></td>
+                            <td><?= $item->quantity ?></td>
+                            <td>$<?= number_format($item->quantity * $item->product->price, 2) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end"><strong>Subtotal</strong></td>
+                        <td><strong>$<?= number_format($subtotal, 2) ?></strong></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end"><strong>Shipping</strong></td>
+                        <td><strong>$<?= number_format($shipping, 2) ?></strong></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3" class="text-end"><strong>Total</strong></td>
+                        <td><strong>$<?= number_format($total, 2) ?></strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
 
         <!-- Payment Method -->
         <h4>Payment Method</h4>
@@ -109,10 +122,20 @@ $total = $subtotal + $shippingOptions[$selectedShipping]['cost'];
             'check' => 'Check Payments',
             'cod' => 'Cash On Delivery',
             'paypal' => 'Paypal',
+        ], [
+            'item' => function($index, $label, $name, $checked, $value) {
+                $checked = $checked ? 'checked' : '';
+                return "
+                    <div class='form-check mb-2'>
+                        <input type='radio' class='form-check-input' id='payment-{$index}' name='{$name}' value='{$value}' {$checked}>
+                        <label class='form-check-label' for='payment-{$index}'>{$label}</label>
+                    </div>
+                ";
+            }
         ]) ?>
 
-        <div class="mt-3">
-            <button type="submit" class="btn btn-primary w-100">Place Order</button>
+        <div class="mt-4">
+            <?= Html::submitButton('Place Order', ['class' => 'btn btn-primary btn-lg w-100']) ?>
         </div>
     </div>
 

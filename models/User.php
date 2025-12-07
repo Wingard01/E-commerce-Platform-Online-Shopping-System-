@@ -8,7 +8,8 @@ use yii\web\IdentityInterface;
 class User extends ActiveRecord implements IdentityInterface
 {
     public $password;
-    // public $confirm_password; // Commented out temporarily
+    public $new_password;
+    public $confirm_password;
 
     public static function tableName()
     {
@@ -18,21 +19,37 @@ class User extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['username', 'email', 'password'], 'required', 'on' => 'register'], // Removed confirm_password
+            // Registration scenario
+            [['username', 'email', 'password'], 'required', 'on' => 'register'],
+            [['username', 'email', 'password'], 'required', 'on' => 'adminCreate'],
+            
+            // Login scenario
             [['username', 'password'], 'required', 'on' => 'login'],
+            
+            // Update scenario
+            [['username', 'email'], 'required', 'on' => 'adminUpdate'],
+            
+            // Common validations
             [['username'], 'string', 'max' => 50],
             [['email'], 'email'],
             [['email'], 'string', 'max' => 255],
             [['username', 'email'], 'unique'],
-            [['password'], 'string', 'min' => 6], // Add minimum password length
+            [['password', 'new_password'], 'string', 'min' => 6],
+            
+            // Database fields
             [['password_hash'], 'string', 'max' => 255],
             [['auth_key'], 'string', 'max' => 32],
             [['role'], 'string', 'max' => 20],
+            [['first_name', 'last_name'], 'string', 'max' => 100],
+            [['phone'], 'string', 'max' => 20],
+            
+            // Default values
             [['role'], 'default', 'value' => 'customer'],
-            [['status'], 'integer'],
             [['status'], 'default', 'value' => 1],
-            [['created_at'], 'safe'],
-            // [['confirm_password'], 'compare', 'compareAttribute' => 'password', 'on' => 'register'], // Commented out
+            [['created_at', 'last_login'], 'safe'],
+            
+            // Safe fields for scenarios
+            [['first_name', 'last_name', 'phone', 'new_password'], 'safe'],
         ];
     }
 
@@ -43,30 +60,46 @@ class User extends ActiveRecord implements IdentityInterface
             'username' => 'Username',
             'email' => 'Email',
             'password' => 'Password',
+            'new_password' => 'New Password',
             'confirm_password' => 'Confirm Password',
             'password_hash' => 'Password Hash',
             'auth_key' => 'Auth Key',
             'role' => 'Role',
             'status' => 'Status',
+            'first_name' => 'First Name',
+            'last_name' => 'Last Name',
+            'phone' => 'Phone',
             'created_at' => 'Created At',
+            'last_login' => 'Last Login',
         ];
+    }
+
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+        $scenarios['register'] = ['username', 'email', 'password', 'first_name', 'last_name', 'phone'];
+        $scenarios['adminCreate'] = ['username', 'email', 'password', 'first_name', 'last_name', 'phone', 'role', 'status'];
+        $scenarios['adminUpdate'] = ['username', 'email', 'new_password', 'first_name', 'last_name', 'phone', 'status'];
+        $scenarios['login'] = ['username', 'password'];
+        return $scenarios;
     }
 
     public function beforeSave($insert)
     {
         if (parent::beforeSave($insert)) {
-            // Only hash password if it's not empty and this is during registration
-            if (!empty($this->password) && $this->scenario === 'register') {
+            // Hash password if it's provided in any scenario
+            if (!empty($this->password)) {
                 $this->password_hash = Yii::$app->security->generatePasswordHash($this->password);
             }
             
-            // Generate auth_key for new records
-            if ($insert || empty($this->auth_key)) {
-                $this->auth_key = Yii::$app->security->generateRandomString();
+            // Hash new_password if provided during update
+            if (!empty($this->new_password)) {
+                $this->password_hash = Yii::$app->security->generatePasswordHash($this->new_password);
             }
             
-            // Set created_at for new records
+            // Generate auth_key for new records
             if ($insert) {
+                $this->auth_key = Yii::$app->security->generateRandomString();
                 $this->created_at = date('Y-m-d H:i:s');
             }
             
@@ -83,7 +116,7 @@ class User extends ActiveRecord implements IdentityInterface
 
     public static function findIdentityByAccessToken($token, $type = null)
     {
-        return null; // Not used in this system
+        return null;
     }
 
     public function getId()
@@ -101,7 +134,6 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->auth_key === $authKey;
     }
 
-    // Find user by username for both admin and customer
     public static function findByUsername($username)
     {
         return static::findOne(['username' => $username, 'status' => 1]);
@@ -112,5 +144,18 @@ class User extends ActiveRecord implements IdentityInterface
         return Yii::$app->security->validatePassword($password, $this->password_hash);
     }
 
+    public function getFullName()
+    {
+        return trim($this->first_name . ' ' . $this->last_name) ?: $this->username;
+    }
 
+    public function setPassword($password)
+    {
+        $this->password_hash = Yii::$app->security->generatePasswordHash($password);
+    }
+
+    public function generateAuthKey()
+    {
+        $this->auth_key = Yii::$app->security->generateRandomString();
+    }
 }

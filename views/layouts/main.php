@@ -19,6 +19,8 @@ $this->registerCsrfMetaTags();
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?> - Admin Dashboard</title>
+    <!-- Material Design Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
     <?php $this->head() ?>
 </head>
 <body class="sb-nav-fixed">

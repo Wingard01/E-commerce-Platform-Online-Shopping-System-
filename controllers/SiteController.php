@@ -339,6 +339,10 @@ public function actionWishlist()
 }
 
 
+
+
+
+
 }
 
 
@@ -355,37 +359,6 @@ public function actionWishlist()
 
 
     
-    
-
-    /**
-     * Customer login action.
-    
-    */
-    // public function actionLogin()
-    // {
-    //     if (!Yii::$app->user->isGuest) {
-    //         return $this->redirect(['dashboard']);
-    //     }
-
-    //     $model = new User(['scenario' => 'login']);
-    //     if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-    //         $user = User::findByUsername($model->username);
-    //         if ($user && $user->validatePassword($model->password)) {
-    //             Yii::$app->user->login($user);
-    //             return $this->redirect(['dashboard']);
-    //         } else {
-    //             Yii::$app->session->setFlash('error', 'Invalid username or password.');
-    //         }
-    //     }
-
-    //     return $this->render('login', [
-    //         'model' => $model,
-    //     ]);
-    // }
-
-
-    
- 
 
 
   
